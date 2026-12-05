@@ -1,0 +1,56 @@
+# Checks and tests of the lock bundle: on every push and pull request, and once a week
+# against the newest releases of Symfony and the libraries, without a commit.
+# A bundle has no composer.lock, so every PHP job resolves the newest versions
+# composer.json allows (the lowest ones with "lowest"), and a new upstream release
+# shows in the next run.
+#
+# All jobs come from the reusable workflows of vivace-project/.github. Packagist picks
+# up releases through its GitHub hook; there is no publish job.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+'
+  pull_request:
+  schedule:
+    - cron: '37 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Lint (composer.json and the YAML and container of the test application), the
+  # coding standard, PHPStan and PHPUnit with the lowest versions composer.json allows
+  # (Symfony 7.4) and with the newest ones (Symfony 8), the coverage on one of them.
+  php:
+    name: PHP
+    uses: vivace-project/.github/.github/workflows/php.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0
+    with:
+      php-lowest: '8.4'
+      php-highest: '["8.4", "8.5"]'
+      extensions: pdo_sqlite, sqlite3
+      coverage: true
+      lint: |
+        APP_ENV=test php tests/App/bin/console lint:yaml translations
+        APP_ENV=test php tests/App/bin/console lint:container
+
+  # The browser tests (tests/e2e, playwright.config.mjs) in Chromium and Firefox: the
+  # heartbeat, the release, the back button and the modals live in public/app.js and in
+  # what the browsers do with a page, which only they check.
+  e2e:
+    name: Browser tests
+    uses: vivace-project/.github/.github/workflows/e2e.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0
+    with:
+      browsers: chromium firefox
+
+  workflows:
+    name: Workflows
+    uses: vivace-project/.github/.github/workflows/workflows.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0

@@ -1,0 +1,16 @@
+{
+  "name": "vivace-admin-lock-bundle-tests",
+  "private": true,
+  "description": "Browser tests (Playwright, tests/e2e) of public/app.js and the server, against the test app (tests/App)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "browser-behavior": "node tests/e2e/browser-behavior.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

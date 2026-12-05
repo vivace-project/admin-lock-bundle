@@ -1,0 +1,11 @@
+# Files excluded from the Composer package: development tooling, tests and the
+# repository files. README.md, LICENSE and doc/ ship with the package.
+
+/.* export-ignore
+/tests export-ignore
+/CONTRIBUTING.md export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpstan.dist.neon export-ignore
+/phpunit.xml.dist export-ignore
+/playwright.config.mjs export-ignore
