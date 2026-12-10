@@ -29,6 +29,17 @@ Commit messages follow the Symfony convention without a component prefix, becaus
 
 Breaking changes need an RFC first, see the governance.
 
+## Trying a change in an application
+
+To try a change in an application before it is released, link your checkout into the application with the [Vivace CLI](https://docs.vivace-project.org/cli/). The CLI expects the checkout in a directory named `admin-lock-bundle` of your workspace, next to the other Vivace repositories you work on:
+
+```bash
+vivace dev:link admin-lock-bundle --workspace=~/Projects/vivace
+vivace dev:unlink
+```
+
+The application then uses your checkout in place of the release, without a change to its `composer.json` or `composer.lock`, and `dev:unlink` switches back. [The development mode](https://docs.vivace-project.org/cli/stable/development-mode.html) explains the details.
+
 ## File headers
 
 New PHP files start with:
