@@ -32,7 +32,7 @@ jobs:
   # (Symfony 7.4) and with the newest ones (Symfony 8), the coverage on one of them.
   php:
     name: PHP
-    uses: vivace-project/.github/.github/workflows/php.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0
+    uses: vivace-project/.github/.github/workflows/php.yml@16885665adab08cf6248f86ab6daeb4be90131b1 # v1.1.0
     with:
       php-lowest: '8.4'
       php-highest: '["8.4", "8.5"]'
