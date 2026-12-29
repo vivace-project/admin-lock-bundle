@@ -53,4 +53,4 @@ jobs:
 
   workflows:
     name: Workflows
-    uses: vivace-project/.github/.github/workflows/workflows.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0
+    uses: vivace-project/.github/.github/workflows/workflows.yml@16885665adab08cf6248f86ab6daeb4be90131b1 # v1.1.0
